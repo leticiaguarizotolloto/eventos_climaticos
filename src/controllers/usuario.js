@@ -21,7 +21,7 @@ const cadastrar = (req, res) => {
 }
 
 const listar = (req, res) => {
-    const sql = 'SELECT * FROM usuario;'
+    const sql = 'SELECT id, nome, email FROM usuario;'
     con.query(sql, (err, results) => {
         if (err) {
             console.error(err)
@@ -31,81 +31,82 @@ const listar = (req, res) => {
         }
     })
 }
+
 const alterar = (req, res) => {
-    const {nome, email, senha} = req.body
-    try { 
-       const query = 'UPDATE usuario (nome, email,senha) VALUES (?, ?, ?)'
-        con.query(query, [nome, email, senha], (err, results) => {
+    const { id } = req.params
+    const { nome, email, senha } = req.body
+
+    try {
+        const query = 'UPDATE usuario SET nome = ?, email = ?, senha = password(?) WHERE id = ?;'
+        con.query(query, [nome, email, senha, id], (err, results) => {
             if (err) {
                 console.error(err)
-                res.status(500).json({ error: 'Erro ao alterar usuario' })
-           if (results.affectedRows !== 0) {
-                    res.status(200).json({ 
-                        message: 'Usuario alterado com sucesso', 
-                        user: { nome, email, senha } 
-                    });
-                } else {
-                    res.status(404).json({ error: 'Usuário não encontrado' });
-                }
+                return res.status(500).json({ error: 'Erro ao alterar usuario' })
             }
-        });
+
+            if (results.affectedRows !== 0) {
+                res.status(200).json({
+                    message: 'Usuario alterado com sucesso',
+                    user: { id, nome, email }
+                })
+            } else {
+                res.status(404).json({ error: 'Usuário não encontrado' })
+            }
+        })
     } catch (error) {
-        console.error(error);
-        res.status(400).json({ error: 'Erro ao processar requisição' });
+        console.error(error)
+        res.status(400).json({ error: 'Erro ao processar requisição' })
     }
-};
+}
 
 const excluir = (req, res) => {
-    const email = req.params.email;
+    const { id } = req.params
 
     try {
-        const query = 'DELETE FROM usuario WHERE email = ?;';
-
-        con.query(query, [email], (err, results) => {
+        const query = 'DELETE FROM usuario WHERE id = ?;'
+        con.query(query, [id], (err, results) => {
             if (err) {
-                console.error(err);
-                res.status(500).json({ error: 'Erro no banco de dados' });
-            } else {
-                if (results.affectedRows != 0) {
-                    res.json(results);
-                } else {
-                    res.status(404).json({ error: 'Usuário não encontrado' });
-                }
+                console.error(err)
+                return res.status(500).json({ error: 'Erro no banco de dados' })
             }
-        });
+
+            if (results.affectedRows !== 0) {
+                res.json({ message: 'Usuário excluído com sucesso' })
+            } else {
+                res.status(404).json({ error: 'Usuário não encontrado' })
+            }
+        })
     } catch (error) {
-        console.error(error);
-        res.status(400).json({ error: 'Erro ao excluir usuário', details: 'Informe o email como parametro' });
-    }       
-};
+        console.error(error)
+        res.status(400).json({ error: 'Erro ao excluir usuário' })
+    }
+}
+
 const login = (req, res) => {
-    
-    const { email, senha } = req.body;
+    const { email, senha } = req.body
 
     try {
-       
-        const query = 'SELECT nome, email FROM usuario WHERE email = ? AND senha = ?;';
-
+        const query = 'SELECT id, nome, email FROM usuario WHERE email = ? AND senha = password(?);'
         con.query(query, [email, senha], (err, results) => {
             if (err) {
-                console.error(err);
-                return res.status(500).json({ error: 'Erro no banco de dados' });
+                console.error(err)
+                return res.status(500).json({ error: 'Erro no banco de dados' })
             }
 
-            
             if (results.length === 0) {
-                return res.status(404).json({ error: 'Usuário ou senha incorretos' });
+                return res.status(401).json({ error: 'E-mail ou senha incorretos' })
             }
+
             res.json({
-                message: 'Login realizado com sucesso!',
+                message: 'Login realizado com sucesso',
                 user: results[0]
-            });
-        });
+            })
+        })
     } catch (error) {
-        console.error(error);
-        res.status(400).json({ error: 'Erro ao processar o login' });
+        console.error(error)
+        res.status(400).json({ error: 'Erro ao realizar login' })
     }
-};
+}
 
 module.exports = {
     cadastrar,

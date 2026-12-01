@@ -2,23 +2,23 @@ const express = require("express")
 const router = express.Router()
 
 const Usuario = require('./controllers/usuario')
-const Evento = require ('./controllers/evento')
+const Evento = require('./controllers/evento')
+
 const rotaInicial = (req, res) => {
     res.json("Back-end Eventos Climáticos respondendo")
 }
 
-router.get('/',rotaInicial)
-router.post('/usuario', Usuario.cadastrar)
+router.get('/', rotaInicial)
+router.post('/usuarios/login', Usuario.login)
+router.post('/usuarios', Usuario.cadastrar)
 router.get('/usuarios', Usuario.listar)
-router.put('/usuario', Usuario.alterar)
-router.delete('/usuario/:email', Usuario.excluir)
-router.post('/usuario/login', Usuario.login)
+router.put('/usuarios/:id', Usuario.alterar)
+router.delete('/usuarios/:id', Usuario.excluir)
 
-
-router.get('/',rotaInicial)
-router.post('/evento', Evento.cadastrarEvento)
+router.post('/eventos', Evento.cadastrarEvento)
 router.get('/eventos', Evento.listarEvento)
-router.put('/evento', Evento.alterarEvento)
-router.delete('/evento/:id', Evento.excluirEvento)
+router.patch('/eventos/:id', Evento.alterarEvento)
+router.delete('/eventos/:id', Evento.excluirEvento)
 router.get('/eventos/resumo', Evento.resumo)
+
 module.exports = router

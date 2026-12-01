@@ -1,6 +1,6 @@
-drop database if exists registos_climaticos;
-create database registos_climaticos;
-use registos_climaticos;
+drop database if exists registros_climaticos;
+create database registros_climaticos;
+use registros_climaticos;
 -- DDL para criar as tabelas do banco de dados
 create table usuario (
     id int not null auto_increment primary key,

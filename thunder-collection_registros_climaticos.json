@@ -1,0 +1,172 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "Registros Climáticos",
+  "collectionId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+  "dateExported": "2026-12-01T16:07:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "f3333333-3333-3333-3333-333333333333",
+      "name": "Usuários",
+      "containerId": "",
+      "created": "2026-12-01T16:07:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "f4444444-4444-4444-4444-444444444444",
+      "name": "Eventos",
+      "containerId": "",
+      "created": "2026-12-01T16:07:00.000Z",
+      "sortNum": 20000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "r3000001-0000-0000-0000-000000000001",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f3333333-3333-3333-3333-333333333333",
+      "name": "Cadastrar Usuário",
+      "url": "http://localhost:3000/usuarios",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Carlos Mendes\",\n  \"email\": \"carlos.mendes@email.com\",\n  \"senha\": \"senha123\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r3000002-0000-0000-0000-000000000002",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f3333333-3333-3333-3333-333333333333",
+      "name": "Listar Usuários",
+      "url": "http://localhost:3000/usuarios",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r3000003-0000-0000-0000-000000000003",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f3333333-3333-3333-3333-333333333333",
+      "name": "Alterar Usuário",
+      "url": "http://localhost:3000/usuarios/1",
+      "method": "PUT",
+      "sortNum": 30000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Maria Oliveira Santos\",\n  \"email\": \"maria.oliveira@email.com\",\n  \"senha\": \"novaSenha123\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r3000004-0000-0000-0000-000000000004",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f3333333-3333-3333-3333-333333333333",
+      "name": "Excluir Usuário (por E-mail)",
+      "url": "http://localhost:3000/usuarios/carlos.mendes@email.com",
+      "method": "DELETE",
+      "sortNum": 40000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r4000001-0000-0000-0000-000000000001",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f4444444-4444-4444-4444-444444444444",
+      "name": "Cadastrar Evento",
+      "url": "http://localhost:3000/eventos",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"usuarioId\": 1,\n  \"cidade\": \"Amparo\",\n  \"tipoEvento\": \"Frente fria\",\n  \"temperaturaMaxima\": 18.5,\n  \"data\": \"2026-12-01\",\n  \"nivelImpacto\": \"Baixo\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r4000002-0000-0000-0000-000000000002",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f4444444-4444-4444-4444-444444444444",
+      "name": "Listar Eventos",
+      "url": "http://localhost:3000/eventos",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r4000003-0000-0000-0000-000000000003",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f4444444-4444-4444-4444-444444444444",
+      "name": "Alterar Evento",
+      "url": "http://localhost:3000/eventos/1",
+      "method": "PUT",
+      "sortNum": 30000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"usuarioId\": 1,\n  \"cidade\": \"Campinas\",\n  \"tipoEvento\": \"Onda de calor extrema\",\n  \"temperaturaMaxima\": 40.2,\n  \"data\": \"2026-09-23\",\n  \"nivelImpacto\": \"Alto\"\n}",
+        "form": []
+      },
+      "tests": []
+    },
+    {
+      "_id": "r4000004-0000-0000-0000-000000000004",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f4444444-4444-4444-4444-444444444444",
+      "name": "Excluir Evento",
+      "url": "http://localhost:3000/eventos/1",
+      "method": "DELETE",
+      "sortNum": 40000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "r4000005-0000-0000-0000-000000000005",
+      "colId": "c1d2e3f4-a5b6-7890-cdef-1234567890ab",
+      "containerId": "f4444444-4444-4444-4444-444444444444",
+      "name": "Resumo Eventos (Média Temperatura)",
+      "url": "http://localhost:3000/eventos/resumo",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-01T16:07:00.000Z",
+      "modified": "2026-12-01T16:07:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": []
+    }
+  ],
+  "ref": "registros-climaticos-v1"
+}
