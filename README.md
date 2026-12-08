@@ -2,11 +2,11 @@
 
 ## Sobre o projeto
 
-Este projeto foi desenvolvido como atividade prática da disciplina de Programação Back-End (PBE).
+Projeto desenvolvido como atividade prática da disciplina de Programação Back-End (PBE).
 
-O sistema tem como objetivo realizar o gerenciamento de registros de eventos climáticos, permitindo cadastrar, consultar, listar, atualizar e excluir informações relacionadas aos eventos registrados.
+O sistema tem como objetivo realizar o gerenciamento de eventos climáticos, permitindo registrar, consultar, atualizar e excluir informações sobre eventos, além de gerenciar os usuários da aplicação.
 
-A aplicação utiliza Node.js e Express para desenvolver uma API REST, com integração a banco de dados MySQL e organização do código seguindo o padrão MVC.
+A aplicação foi desenvolvida utilizando Node.js, Express e MySQL, seguindo o padrão de arquitetura MVC (Model-View-Controller).
 
 ## Tecnologias utilizadas
 
@@ -19,12 +19,13 @@ A aplicação utiliza Node.js e Express para desenvolver uma API REST, com integ
 ## Funcionalidades
 
 - Cadastro de eventos climáticos.
-- Listagem dos registros cadastrados.
-- Consulta de eventos por identificador.
-- Atualização de informações.
-- Exclusão de registros.
+- Listagem de eventos.
+- Alteração de eventos cadastrados.
+- Exclusão de eventos.
+- Listagem de usuários.
+- Exclusão de usuários.
+- Resumo dos eventos climáticos.
 - Integração com banco de dados MySQL.
-- Organização da aplicação utilizando o padrão MVC.
 
 ## Estrutura do projeto
 
@@ -35,34 +36,66 @@ eventos_climaticos/
 │   └── script.sql
 │
 ├── docs/
-│   └── (documentação do projeto)
+│   ├── alterar_evento.png
+│   ├── cadastrar_evento.png
+│   ├── diagrama (2).png
+│   ├── excluir_evento.png
+│   ├── excluir_usuario.png
+│   ├── listar_eventos.png
+│   ├── listar_usuario.png
+│   ├── merderconceitual.png
+│   └── resumo_eventos.png
 │
 ├── src/
-│   ├── controllers/
-│   ├── models/
-│   └── routes/
-│
-├── .gitignore
+├── server.js
 ├── package.json
 ├── package-lock.json
-├── server.js
-├── thunder-collection_registros_climaticos.json
 └── README.md
 ```
 
-## Testes da API
+## Modelo Entidade-Relacionamento (MER/DER)
 
-Os testes das rotas foram realizados utilizando o Thunder Client, permitindo verificar o funcionamento das requisições HTTP.
+Diagrama conceitual utilizado para representar a estrutura do banco de dados.
 
-### Prints dos testes
+![Diagrama conceitual](./docs/merderconceitual.png)
 
-<!-- Adicione aqui os prints dos testes realizados -->
+Diagrama complementar:
+
+![Diagrama](./docs/diagrama%20(2).png)
+
+## Prints da aplicação
+
+### Cadastro de evento
+
+![Cadastrar evento](./docs/cadastrar_evento.png)
+
+### Listagem de eventos
+
+![Listar eventos](./docs/listar_eventos.png)
+
+### Alteração de evento
+
+![Alterar evento](./docs/alterar_evento.png)
+
+### Exclusão de evento
+
+![Excluir evento](./docs/excluir_evento.png)
+
+### Resumo dos eventos
+
+![Resumo de eventos](./docs/resumo_eventos.png)
+
+### Listagem de usuários
+
+![Listar usuários](./docs/listar_usuario.png)
+
+### Exclusão de usuário
+
+![Excluir usuário](./docs/excluir_usuario.png)
 
 ## Banco de dados
 
-O projeto utiliza o MySQL para armazenar os registros dos eventos climáticos.
-
-O script de criação e configuração do banco de dados está disponível na pasta `db`, no arquivo `script.sql`.
+O banco de dados utilizado é o MySQL. O script de criação e configuração está disponível na pasta `db`, no arquivo `script.sql`.
 
 ## Como executar o projeto
 
@@ -72,7 +105,7 @@ O script de criação e configuração do banco de dados está disponível na pa
 git clone https://github.com/leticiaguarizotolloto/eventos_climaticos.git
 ```
 
-2. Acesse a pasta:
+2. Entre na pasta do projeto:
 
 ```bash
 cd eventos_climaticos
@@ -84,35 +117,10 @@ cd eventos_climaticos
 npm install
 ```
 
-4. Configure o banco de dados MySQL utilizando o script disponível em `db/script.sql`.
+4. Execute o script SQL no MySQL.
 
 5. Inicie o servidor:
 
 ```bash
 npm start
 ```
-
-Para iniciar em modo de desenvolvimento:
-
-```bash
-npm run dev
-```
-
-O servidor será executado na porta 3000.
-
-## Prints da aplicação
-
-### Cadastro de evento
-![Cadastro](./docs/cadastro.png)
-
-### Listagem de eventos
-![Listagem](./docs/listagem.png)
-
-### Consulta de evento
-![Consulta](./docs/consulta.png)
-
-### Atualização de evento
-![Atualização](./docs/atualizacao.png)
-
-### Exclusão de evento
-![Exclusão](./docs/exclusao.png)
